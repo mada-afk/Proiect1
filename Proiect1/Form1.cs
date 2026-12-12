@@ -98,7 +98,7 @@ namespace Proiect1
                 if (url.Contains(keyword))
                 {
                     e.Cancel = true;
-                    MessageBox.Show("Accesul la acest site este restricționat.");
+                    MessageBox.Show($"Accesul la acest site este restricționat! Cuvant cheie: {keyword}", "Pagina blocata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     break;
                 }
             }

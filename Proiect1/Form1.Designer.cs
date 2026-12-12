@@ -85,7 +85,6 @@
             // 
             btnBack.Checked = true;
             btnBack.CheckState = CheckState.Checked;
-            btnBack.Enabled = false;
             btnBack.Image = (Image)resources.GetObject("btnBack.Image");
             btnBack.ImageTransparentColor = Color.Magenta;
             btnBack.Name = "btnBack";
