@@ -37,7 +37,9 @@
             btnForward = new ToolStripButton();
             btnHome = new ToolStripButton();
             menuStrip1 = new MenuStrip();
-            toolKeyWord = new ToolStripMenuItem();
+            menuKeyWord = new ToolStripMenuItem();
+            menuViewDelete = new ToolStripMenuItem();
+            menuAdd = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)webBrowser).BeginInit();
             tsMenu.SuspendLayout();
             menuStrip1.SuspendLayout();
@@ -46,6 +48,7 @@
             // webBrowser
             // 
             webBrowser.AllowExternalDrop = true;
+            webBrowser.BackColor = Color.Gainsboro;
             webBrowser.CreationProperties = null;
             webBrowser.DefaultBackgroundColor = Color.Aquamarine;
             webBrowser.Dock = DockStyle.Fill;
@@ -58,6 +61,7 @@
             // 
             // tsMenu
             // 
+            tsMenu.BackColor = Color.Bisque;
             tsMenu.ImageScalingSize = new Size(20, 20);
             tsMenu.Items.AddRange(new ToolStripItem[] { txtUrl, btnGo, btnBack, btnForward, btnHome });
             tsMenu.Location = new Point(0, 28);
@@ -68,11 +72,15 @@
             // 
             // txtUrl
             // 
+            txtUrl.BackColor = Color.Goldenrod;
+            txtUrl.BorderStyle = BorderStyle.None;
             txtUrl.Name = "txtUrl";
             txtUrl.Size = new Size(300, 27);
             // 
             // btnGo
             // 
+            btnGo.BackColor = Color.DarkSalmon;
+            btnGo.ForeColor = SystemColors.ControlText;
             btnGo.Image = (Image)resources.GetObject("btnGo.Image");
             btnGo.ImageTransparentColor = Color.Magenta;
             btnGo.Name = "btnGo";
@@ -83,17 +91,18 @@
             // 
             // btnBack
             // 
-            btnBack.Checked = true;
-            btnBack.CheckState = CheckState.Checked;
+            btnBack.BackColor = Color.DarkCyan;
             btnBack.Image = (Image)resources.GetObject("btnBack.Image");
             btnBack.ImageTransparentColor = Color.Magenta;
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(64, 24);
             btnBack.Text = "Back";
             btnBack.TextImageRelation = TextImageRelation.TextBeforeImage;
+            btnBack.Click += btnBack_Click;
             // 
             // btnForward
             // 
+            btnForward.BackColor = Color.Gold;
             btnForward.Image = (Image)resources.GetObject("btnForward.Image");
             btnForward.ImageTransparentColor = Color.Magenta;
             btnForward.Name = "btnForward";
@@ -104,6 +113,7 @@
             // 
             // btnHome
             // 
+            btnHome.BackColor = Color.DarkOrange;
             btnHome.Image = (Image)resources.GetObject("btnHome.Image");
             btnHome.ImageTransparentColor = Color.Magenta;
             btnHome.Name = "btnHome";
@@ -114,25 +124,42 @@
             // 
             // menuStrip1
             // 
+            menuStrip1.BackColor = Color.Bisque;
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { toolKeyWord });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { menuKeyWord });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(874, 28);
             menuStrip1.TabIndex = 3;
             menuStrip1.Text = "menuStrip1";
             // 
-            // toolKeyWord
+            // menuKeyWord
             // 
-            toolKeyWord.Name = "toolKeyWord";
-            toolKeyWord.Size = new Size(81, 24);
-            toolKeyWord.Text = "Keyword";
-            toolKeyWord.Click += toolStripMenuItem1_Click;
+            menuKeyWord.BackColor = SystemColors.Control;
+            menuKeyWord.DropDownItems.AddRange(new ToolStripItem[] { menuViewDelete, menuAdd });
+            menuKeyWord.Name = "menuKeyWord";
+            menuKeyWord.Size = new Size(113, 24);
+            menuKeyWord.Text = "Cuvinte-cheie";
+            // 
+            // menuViewDelete
+            // 
+            menuViewDelete.Name = "menuViewDelete";
+            menuViewDelete.Size = new Size(234, 26);
+            menuViewDelete.Text = "Vizualizare / Ștergere";
+            menuViewDelete.Click += menuViewDelete_Click;
+            // 
+            // menuAdd
+            // 
+            menuAdd.Name = "menuAdd";
+            menuAdd.Size = new Size(234, 26);
+            menuAdd.Text = "Adăugare";
+            menuAdd.Click += menuAdd_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.CornflowerBlue;
             ClientSize = new Size(874, 626);
             Controls.Add(tsMenu);
             Controls.Add(menuStrip1);
@@ -157,9 +184,11 @@
         private ToolStripTextBox txtUrl;
         private ToolStripButton btnGo;
         private MenuStrip menuStrip1;
-        private ToolStripMenuItem toolKeyWord;
+        private ToolStripMenuItem menuKeyWord;
         private ToolStripButton btnBack;
         private ToolStripButton btnForward;
         private ToolStripButton btnHome;
+        private ToolStripMenuItem menuViewDelete;
+        private ToolStripMenuItem menuAdd;
     }
 }

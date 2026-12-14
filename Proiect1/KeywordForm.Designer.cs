@@ -36,36 +36,41 @@
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(250, 65);
+            btnAdd.BackColor = Color.Coral;
+            btnAdd.Location = new Point(552, 347);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(97, 27);
             btnAdd.TabIndex = 0;
             btnAdd.Text = "Adaugare";
-            btnAdd.UseVisualStyleBackColor = true;
+            btnAdd.UseVisualStyleBackColor = false;
             // 
             // listBox1
             // 
+            listBox1.BackColor = Color.Aquamarine;
+            listBox1.ForeColor = Color.Black;
             listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(42, 141);
+            listBox1.Location = new Point(54, 13);
             listBox1.Name = "listBox1";
-            listBox1.Size = new Size(423, 264);
+            listBox1.Size = new Size(481, 404);
+            listBox1.Sorted = true;
             listBox1.TabIndex = 1;
             // 
             // txtBox
             // 
-            txtBox.Location = new Point(57, 65);
+            txtBox.Location = new Point(541, 314);
             txtBox.Name = "txtBox";
             txtBox.Size = new Size(125, 27);
             txtBox.TabIndex = 2;
             // 
             // btnDelet
             // 
-            btnDelet.Location = new Point(562, 384);
+            btnDelet.BackColor = Color.Salmon;
+            btnDelet.Location = new Point(541, 391);
             btnDelet.Name = "btnDelet";
-            btnDelet.Size = new Size(94, 29);
+            btnDelet.Size = new Size(120, 47);
             btnDelet.TabIndex = 3;
             btnDelet.Text = "Stergere";
-            btnDelet.UseVisualStyleBackColor = true;
+            btnDelet.UseVisualStyleBackColor = false;
             // 
             // KeywordForm
             // 

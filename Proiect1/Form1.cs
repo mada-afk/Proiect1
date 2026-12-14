@@ -10,7 +10,7 @@ namespace Proiect1
         private const string HomeUrl = "https://umfst.ro";
         private List<string> keywords = new List<string>()
         {
-            "sport", "facebook", "game" 
+            "sport", "facebook", "game"
         };
 
         public Form1()
@@ -60,7 +60,10 @@ namespace Proiect1
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            webBrowser.CoreWebView2.GoBack();
+            if (webBrowser.CoreWebView2 != null && webBrowser.CoreWebView2.CanGoBack)
+            {
+                webBrowser.CoreWebView2.GoBack();
+            }
         }
 
         private void btnForward_Click(object sender, EventArgs e)
@@ -73,7 +76,7 @@ namespace Proiect1
 
         private void btnHome_Click(object sender, EventArgs e)
         {
-            if(webBrowser.CoreWebView2 != null)
+            if (webBrowser.CoreWebView2 != null)
             {
                 webBrowser.CoreWebView2.Navigate(HomeUrl);
             }
@@ -104,10 +107,32 @@ namespace Proiect1
             }
         }
 
-        private void toolStripMenuItem1_Click(object sender, EventArgs e)
+        private void menuViewDelete_Click(object? sender, EventArgs e)
         {
-            KeywordForm keywordForm = new KeywordForm();
-            keywordForm.ShowDialog();
+            using var viewForm = new KeywordForm(keywords);
+            viewForm.ShowDialog(this);
+        }
+
+
+        private void menuAdd_Click(object sender, EventArgs e)
+        {
+            using var addForm = new AddKeywordForm();
+            if (addForm.ShowDialog(this) == DialogResult.OK)
+            {
+                string newKeyword = addForm.KeywordText.Trim();
+
+                //verific daca exista deja indiferent de litere mari sau mici
+                if (keywords.Any(k => string.Equals(k, newKeyword, StringComparison.OrdinalIgnoreCase)))
+                {
+                    MessageBox.Show($"Cuvântul-cheie \"{newKeyword}\" este deja adăugat!",
+                        "Duplicat", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                keywords.Add(newKeyword);
+                MessageBox.Show($"Cuvântul-cheie \"{newKeyword}\" a fost adăugat.",
+                    "Succes", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
     }
 }
