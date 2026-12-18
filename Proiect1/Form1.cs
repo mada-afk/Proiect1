@@ -30,7 +30,11 @@ namespace Proiect1
         {
             string url = txtUrl.Text.Trim();
             if (string.IsNullOrEmpty(url))
+            {
+                MessageBox.Show("Te rog introdu o adresă web.", "Atenție",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
+            }
 
             // Completare automata cu https:// daca lipseste schema (cerinta Etapa 1)
             if (!url.StartsWith("http://", StringComparison.OrdinalIgnoreCase) &&
@@ -39,7 +43,16 @@ namespace Proiect1
                 url = "https://" + url;
             }
 
-            webBrowser.CoreWebView2.Navigate(url);
+            if (!Uri.TryCreate(url, UriKind.Absolute, out Uri? validatedUri) ||
+                (validatedUri.Scheme != Uri.UriSchemeHttp && validatedUri.Scheme != Uri.UriSchemeHttps))
+            {
+                MessageBox.Show("Adresa introdusă nu este validă.", "Eroare",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            txtUrl.Text = validatedUri.ToString();
+            webBrowser.CoreWebView2.Navigate(validatedUri.ToString());
         }
 
 

@@ -6,7 +6,12 @@ namespace Proiect1
 {
     public class AddKeywordForm : Form
     {
-        private readonly TextBox txtKeyword = new() { Dock = DockStyle.Fill };
+        private readonly TextBox txtKeyword = new()
+        {
+            Dock = DockStyle.Fill, Margin = new Padding(3, 3, 20, 3) // spațiu pentru iconița roșie ErrorProvider
+        };
+
+        private readonly ErrorProvider errorProvider1 = new();
 
         public string KeywordText { get; private set; } = string.Empty;
 
@@ -59,16 +64,25 @@ namespace Proiect1
             AcceptButton = btnOk;
             CancelButton = btnCancel;
 
+            txtKeyword.TextChanged += (_, _) => errorProvider1.SetError(txtKeyword, string.Empty);
             btnOk.Click += BtnOk_Click;
         }
 
         private void BtnOk_Click(object? sender, EventArgs e)
         {
+            errorProvider1.Clear();
+
             string value = txtKeyword.Text.Trim();
+
             if (string.IsNullOrEmpty(value))
             {
-                MessageBox.Show("Introdu un cuvânt-cheie.", "Atenție",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                errorProvider1.SetError(txtKeyword, "Introdu un cuvânt-cheie.");
+                return;
+            }
+
+            if (value.Length > 64)
+            {
+                errorProvider1.SetError(txtKeyword, "Cuvântul-cheie nu poate depăși 64 de caractere.");
                 return;
             }
 

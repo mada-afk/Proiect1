@@ -48,7 +48,7 @@
             // webBrowser
             // 
             webBrowser.AllowExternalDrop = true;
-            webBrowser.BackColor = Color.Gainsboro;
+            webBrowser.BackColor = Color.GhostWhite;
             webBrowser.CreationProperties = null;
             webBrowser.DefaultBackgroundColor = Color.Aquamarine;
             webBrowser.Dock = DockStyle.Fill;
@@ -137,12 +137,15 @@
             // 
             menuKeyWord.BackColor = SystemColors.Control;
             menuKeyWord.DropDownItems.AddRange(new ToolStripItem[] { menuViewDelete, menuAdd });
+            menuKeyWord.ForeColor = Color.Crimson;
             menuKeyWord.Name = "menuKeyWord";
             menuKeyWord.Size = new Size(113, 24);
             menuKeyWord.Text = "Cuvinte-cheie";
             // 
             // menuViewDelete
             // 
+            menuViewDelete.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            menuViewDelete.ForeColor = Color.Crimson;
             menuViewDelete.Name = "menuViewDelete";
             menuViewDelete.Size = new Size(234, 26);
             menuViewDelete.Text = "Vizualizare / Ștergere";
@@ -150,6 +153,8 @@
             // 
             // menuAdd
             // 
+            menuAdd.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            menuAdd.ForeColor = Color.Crimson;
             menuAdd.Name = "menuAdd";
             menuAdd.Size = new Size(234, 26);
             menuAdd.Text = "Adăugare";
@@ -159,7 +164,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.CornflowerBlue;
+            BackColor = SystemColors.Desktop;
             ClientSize = new Size(874, 626);
             Controls.Add(tsMenu);
             Controls.Add(menuStrip1);
