@@ -1,6 +1,9 @@
+using Microsoft.Data.Sqlite;
 using Microsoft.Web.WebView2.Core;
+using Proiect1.Repository;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace Proiect1
@@ -8,10 +11,7 @@ namespace Proiect1
     public partial class Form1 : Form
     {
         private const string HomeUrl = "https://umfst.ro";
-        private List<string> keywords = new List<string>()
-        {
-            "sport", "facebook", "game"
-        };
+        private List<string> keywords = new();
 
         public Form1()
         {
@@ -21,9 +21,19 @@ namespace Proiect1
         private async void Form1_Load(object sender, EventArgs e)
         {
             await webBrowser.EnsureCoreWebView2Async();
-            webBrowser.CoreWebView2.Navigate(HomeUrl);
 
-            //keywords=await KeywordRepository.GetAllAsync()
+            try
+            {
+                await KeywordRepository.Instance.InitializeAsync();
+                keywords = await KeywordRepository.Instance.GetAllAsync();
+            }
+            catch (SqliteException ex)
+            {
+                MessageBox.Show($"Baza de date nu poate fi deschisă: {ex.Message}",
+                    "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            webBrowser.CoreWebView2.Navigate(HomeUrl);
         }
 
         private void NavigateToInputUrl()
@@ -36,7 +46,6 @@ namespace Proiect1
                 return;
             }
 
-            // Completare automata cu https:// daca lipseste schema (cerinta Etapa 1)
             if (!url.StartsWith("http://", StringComparison.OrdinalIgnoreCase) &&
                 !url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
             {
@@ -55,18 +64,16 @@ namespace Proiect1
             webBrowser.CoreWebView2.Navigate(validatedUri.ToString());
         }
 
-
         private void btnGo_Click(object sender, EventArgs e)
         {
             NavigateToInputUrl();
         }
 
-        // Navigare la apasarea tastei Enter in bara de adresa
         private void txtUrl_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
-                e.SuppressKeyPress = true; // opreste sunetul "ding" din Windows
+                e.SuppressKeyPress = true;
                 NavigateToInputUrl();
             }
         }
@@ -107,14 +114,15 @@ namespace Proiect1
 
         private void webBrowser_NavigationStarting(object sender, CoreWebView2NavigationStartingEventArgs e)
         {
-            string url = txtUrl.Text.Trim();
+            string url = e.Uri ?? string.Empty;
 
             foreach (var keyword in keywords)
             {
-                if (url.Contains(keyword))
+                if (url.Contains(keyword, StringComparison.OrdinalIgnoreCase))
                 {
                     e.Cancel = true;
-                    MessageBox.Show($"Accesul la acest site este restricționat! Cuvant cheie: {keyword}", "Pagina blocata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show($"Accesul la acest site este restricționat! Cuvant cheie: {keyword}",
+                        "Pagina blocata", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     break;
                 }
             }
@@ -126,25 +134,32 @@ namespace Proiect1
             viewForm.ShowDialog(this);
         }
 
-
-        private void menuAdd_Click(object sender, EventArgs e)
+        private async void menuAdd_Click(object sender, EventArgs e)
         {
             using var addForm = new AddKeywordForm();
             if (addForm.ShowDialog(this) == DialogResult.OK)
             {
                 string newKeyword = addForm.KeywordText.Trim();
 
-                //verific daca exista deja indiferent de litere mari sau mici
-                if (keywords.Any(k => string.Equals(k, newKeyword, StringComparison.OrdinalIgnoreCase)))
+                try
                 {
-                    MessageBox.Show($"Cuvântul-cheie \"{newKeyword}\" este deja adăugat!",
-                        "Duplicat", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
+                    bool added = await KeywordRepository.Instance.AddAsync(newKeyword);
+                    if (!added)
+                    {
+                        MessageBox.Show($"Cuvântul-cheie \"{newKeyword}\" este deja adăugat!",
+                            "Duplicat", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
 
-                keywords.Add(newKeyword);
-                MessageBox.Show($"Cuvântul-cheie \"{newKeyword}\" a fost adăugat.",
-                    "Succes", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    keywords.Add(newKeyword);
+                    MessageBox.Show($"Cuvântul-cheie \"{newKeyword}\" a fost adăugat.",
+                        "Succes", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (SqliteException ex)
+                {
+                    MessageBox.Show($"Eroare la salvare în baza de date: {ex.Message}",
+                        "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
     }

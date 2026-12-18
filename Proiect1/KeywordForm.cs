@@ -1,9 +1,7 @@
-﻿using System;
+﻿using Microsoft.Data.Sqlite;
+using Proiect1.Repository;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace Proiect1
@@ -36,7 +34,7 @@ namespace Proiect1
             }
         }
 
-        private void btnDelet_Click(object? sender, EventArgs e)
+        private async void btnDelet_Click(object? sender, EventArgs e)
         {
             if (listBox1.SelectedItem is not string selectedKeyword)
             {
@@ -51,10 +49,21 @@ namespace Proiect1
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
 
-            if (confirm == DialogResult.Yes)
+            if (confirm != DialogResult.Yes)
+                return;
+
+            try
             {
-                _keywords.Remove(selectedKeyword);
-                RefreshList();
+                if (await KeywordRepository.Instance.DeleteAsync(selectedKeyword))
+                {
+                    _keywords.Remove(selectedKeyword);
+                    RefreshList();
+                }
+            }
+            catch (SqliteException ex)
+            {
+                MessageBox.Show($"Eroare la ștergerea din baza de date: {ex.Message}",
+                    "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }
