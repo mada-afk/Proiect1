@@ -32,12 +32,14 @@
             listBox1 = new ListBox();
             txtBox = new TextBox();
             btnDelet = new Button();
+            btnExport = new Button();
+            btnImport = new Button();
             SuspendLayout();
             // 
             // btnAdd
             // 
             btnAdd.BackColor = Color.Coral;
-            btnAdd.Location = new Point(552, 347);
+            btnAdd.Location = new Point(541, 13);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(97, 27);
             btnAdd.TabIndex = 0;
@@ -49,15 +51,15 @@
             listBox1.BackColor = Color.Aquamarine;
             listBox1.ForeColor = Color.Black;
             listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(54, 13);
+            listBox1.Location = new Point(12, 23);
             listBox1.Name = "listBox1";
-            listBox1.Size = new Size(481, 404);
+            listBox1.Size = new Size(518, 404);
             listBox1.Sorted = true;
             listBox1.TabIndex = 1;
             // 
             // txtBox
             // 
-            txtBox.Location = new Point(541, 314);
+            txtBox.Location = new Point(536, 46);
             txtBox.Name = "txtBox";
             txtBox.Size = new Size(125, 27);
             txtBox.TabIndex = 2;
@@ -72,11 +74,33 @@
             btnDelet.Text = "Stergere";
             btnDelet.UseVisualStyleBackColor = false;
             // 
+            // btnExport
+            // 
+            btnExport.BackColor = Color.CornflowerBlue;
+            btnExport.Location = new Point(544, 323);
+            btnExport.Name = "btnExport";
+            btnExport.Size = new Size(117, 47);
+            btnExport.TabIndex = 4;
+            btnExport.Text = "Export CSV";
+            btnExport.UseVisualStyleBackColor = false;
+            // 
+            // btnImport
+            // 
+            btnImport.BackColor = Color.DarkKhaki;
+            btnImport.Location = new Point(544, 255);
+            btnImport.Name = "btnImport";
+            btnImport.Size = new Size(117, 47);
+            btnImport.TabIndex = 5;
+            btnImport.Text = "Import CSV";
+            btnImport.UseVisualStyleBackColor = false;
+            // 
             // KeywordForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(673, 450);
+            Controls.Add(btnImport);
+            Controls.Add(btnExport);
             Controls.Add(btnDelet);
             Controls.Add(txtBox);
             Controls.Add(listBox1);
@@ -93,5 +117,7 @@
         private ListBox listBox1;
         private TextBox txtBox;
         private Button btnDelet;
+        private Button btnExport;
+        private Button btnImport;
     }
 }
